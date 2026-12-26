@@ -129,10 +129,10 @@ jobs:
         run: |
           set -e
           rm -rf Resources/licenses && mkdir -p Resources/licenses
-          cp LICENSE Resources/licenses/Tubie-LICENSE.txt
-          cp THIRD-PARTY-NOTICES.md Resources/licenses/THIRD-PARTY-NOTICES.txt
+          if [ -f LICENSE ]; then cp LICENSE Resources/licenses/Tubie-LICENSE.txt; else echo "::warning::no LICENSE in the repository"; fi
+          if [ -f THIRD-PARTY-NOTICES.md ]; then cp THIRD-PARTY-NOTICES.md Resources/licenses/THIRD-PARTY-NOTICES.txt; else echo "::warning::no THIRD-PARTY-NOTICES.md in the repository"; fi
           cp vendor/mbedtls/LICENSE Resources/licenses/mbedtls-LICENSE.txt
-          cp vendor/PSTCollectionView/LICENSE Resources/licenses/PSTCollectionView-LICENSE.txt
+          if [ -f vendor/PSTCollectionView/LICENSE ]; then cp vendor/PSTCollectionView/LICENSE Resources/licenses/PSTCollectionView-LICENSE.txt; else echo "::warning::no vendor/PSTCollectionView/LICENSE in the repository"; fi
           ls -la Resources/licenses
 
       - name: Generate icons and launch images
