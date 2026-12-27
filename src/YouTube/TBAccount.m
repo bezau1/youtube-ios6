@@ -341,7 +341,7 @@ static void TBKeychainWrite(NSDictionary *tokens)
         NSString *grantType = customClient ? @"urn:ietf:params:oauth:grant-type:device_code" : @"http://oauth.net/grant_type/device/1.0";
         NSDictionary *fields = @{ @"client_id": s.clientId,
                                   @"client_secret": secret,
-                                  @"code": deviceCode,
+                                  (customClient ? @"device_code" : @"code"): deviceCode,
                                   @"grant_type": grantType };
         NSDictionary *headers = customClient ? nil : @{ @"User-Agent": TBTvUserAgent };
         s.signInRequest = [TBHTTP postForm:tokenURL headers:headers fields:fields completion:^(id json, NSInteger status, NSError *error) {
